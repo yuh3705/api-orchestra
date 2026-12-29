@@ -1,0 +1,1507 @@
+[
+ {
+  "operation_key": "ssi.trading.AccessToken.v2",
+  "method": "POST",
+  "path": "/api/v2/Trading/AccessToken",
+  "title": "Tạo token truy cập dịch vụ",
+  "parameters": [
+   {
+    "name": "consumerID",
+    "type": "string",
+    "required": true,
+    "origin": "auth"
+   },
+   {
+    "name": "consumerSecret",
+    "type": "string",
+    "required": true,
+    "origin": "auth"
+   },
+   {
+    "name": "code",
+    "type": "string",
+    "required": false,
+    "origin": "auth"
+   },
+   {
+    "name": "TwoFactorType",
+    "type": "string",
+    "required": true,
+    "origin": "auth"
+   },
+   {
+    "name": "isSave",
+    "type": "boolean",
+    "required": true,
+    "origin": "auth"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.GetOTP.v2",
+  "method": "POST",
+  "path": "/api/v2/Trading/GetOTP",
+  "title": "Yêu cầu OTP qua SMS hoặc email",
+  "parameters": [
+   {
+    "name": "consumerID",
+    "type": "string",
+    "required": true,
+    "origin": "auth"
+   },
+   {
+    "name": "consumerSecret",
+    "type": "string",
+    "required": true,
+    "origin": "auth"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.OrderBook.v2",
+  "method": "GET",
+  "path": "/api/v2/Trading/OrderBook",
+  "title": "Xem lệnh đã đặt trong ngày",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.auditOrderBook.v2",
+  "method": "GET",
+  "path": "/api/v2/Trading/auditOrderBook",
+  "title": "Tra lại các lần cập nhật của lệnh",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.cashAcctBal.v2",
+  "method": "GET",
+  "path": "/api/v2/Trading/cashAcctBal",
+  "title": "Xem tiền trên tài khoản cơ sở",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.derivAcctBal.v2",
+  "method": "GET",
+  "path": "/api/v2/Trading/derivAcctBal",
+  "title": "Xem tiền trên tài khoản phái sinh",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.ppmmraccount.v2",
+  "method": "GET",
+  "path": "/api/v2/Trading/ppmmraccount",
+  "title": "Tra cứu tài sản tài khoản",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.stockPosition.v2",
+  "method": "GET",
+  "path": "/api/v2/Trading/stockPosition",
+  "title": "Xem danh mục chứng khoán cơ sở",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.derivPosition.v2",
+  "method": "GET",
+  "path": "/api/v2/Trading/derivPosition",
+  "title": "Xem vị thế phái sinh",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "querySummary",
+    "type": "boolean",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.maxBuyQty.v2",
+  "method": "GET",
+  "path": "/api/v2/Trading/maxBuyQty",
+  "title": "Tra cứu khối lượng mua tối đa",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "instrumentID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "price",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.maxSellQty.v2",
+  "method": "GET",
+  "path": "/api/v2/Trading/maxSellQty",
+  "title": "Tra cứu khối lượng bán tối đa",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "instrumentID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "price",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.orderHistory.v2",
+  "method": "GET",
+  "path": "/api/v2/Trading/orderHistory",
+  "title": "Tra cứu lịch sử lệnh theo ngày",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "startDate",
+    "type": "date",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "endDate",
+    "type": "date",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.rateLimit.v2",
+  "method": "GET",
+  "path": "/api/v2/Trading/rateLimit",
+  "title": "Xem giới hạn tần suất gọi API",
+  "parameters": []
+ },
+ {
+  "operation_key": "ssi.trading.NewOrder.v2",
+  "method": "POST",
+  "path": "/api/v2/Trading/NewOrder",
+  "title": "Đặt lệnh cơ sở hoặc phái sinh",
+  "parameters": [
+   {
+    "name": "instrumentID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "market",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "buySell",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "orderType",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "channelID",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "price",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "quantity",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "requestID",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "stopOrder",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "stopPrice",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "stopType",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "stopStep",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "profitStep",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "code",
+    "type": "number",
+    "required": false,
+    "origin": "auth"
+   },
+   {
+    "name": "deviceId",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "userAgent",
+    "type": "string",
+    "required": false,
+    "origin": "system"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.CancelOrder.v2",
+  "method": "POST",
+  "path": "/api/v2/Trading/CancelOrder",
+  "title": "Hủy lệnh cơ sở hoặc phái sinh",
+  "parameters": [
+   {
+    "name": "orderID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "instrumentID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "market",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "buySell",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "orderType",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "channelID",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "price",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "quantity",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "requestID",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "code",
+    "type": "number",
+    "required": false,
+    "origin": "auth"
+   },
+   {
+    "name": "deviceId",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "userAgent",
+    "type": "string",
+    "required": false,
+    "origin": "system"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.derNewOrder.v2",
+  "method": "POST",
+  "path": "/api/v2/Trading/derNewOrder",
+  "title": "Đặt lệnh phái sinh",
+  "parameters": [
+   {
+    "name": "instrumentID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "market",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "buySell",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "orderType",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "channelID",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "price",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "quantity",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "requestID",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "stopOrder",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "stopPrice",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "stopType",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "stopStep",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "profitStep",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "code",
+    "type": "number",
+    "required": false,
+    "origin": "auth"
+   },
+   {
+    "name": "deviceId",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "userAgent",
+    "type": "string",
+    "required": false,
+    "origin": "system"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.ModifyOrder.v2",
+  "method": "POST",
+  "path": "/api/v2/Trading/ModifyOrder",
+  "title": "Sửa lệnh cơ sở hoặc phái sinh",
+  "parameters": [
+   {
+    "name": "orderID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "instrumentID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "marketID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "buySell",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "orderType",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "channelID",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "price",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "quantity",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "requestID",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "code",
+    "type": "number",
+    "required": false,
+    "origin": "auth"
+   },
+   {
+    "name": "deviceId",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "userAgent",
+    "type": "string",
+    "required": false,
+    "origin": "system"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.derCancelOrder.v2",
+  "method": "POST",
+  "path": "/api/v2/Trading/derCancelOrder",
+  "title": "Hủy lệnh phái sinh",
+  "parameters": [
+   {
+    "name": "orderID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "instrumentID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "market",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "buySell",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "orderType",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "channelID",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "price",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "quantity",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "account",
+    "type": "stri",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "requestID",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "code",
+    "type": "number",
+    "required": false,
+    "origin": "auth"
+   },
+   {
+    "name": "deviceId",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "userAgent",
+    "type": "string",
+    "required": false,
+    "origin": "system"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.trading.derModifyOrder.v2",
+  "method": "POST",
+  "path": "/api/v2/Trading/derModifyOrder",
+  "title": "Sửa lệnh phái sinh",
+  "parameters": [
+   {
+    "name": "orderID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "instrumentID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "marketID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "buySell",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "orderType",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "channelID",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "price",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "quantity",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "requestID",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "code",
+    "type": "number",
+    "required": false,
+    "origin": "auth"
+   },
+   {
+    "name": "deviceId",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "userAgent",
+    "type": "string",
+    "required": false,
+    "origin": "system"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.cash.cashInAdvanceAmount.v2",
+  "method": "GET",
+  "path": "/api/v2/cash/cashInAdvanceAmount",
+  "title": "Tra cứu số tiền có thể ứng trước",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.cash.unsettleSoldTransaction.v2",
+  "method": "GET",
+  "path": "/api/v2/cash/unsettleSoldTransaction",
+  "title": "Xem giao dịch bán chưa thanh toán",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "settleDate",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.cash.transferHistories.v2",
+  "method": "GET",
+  "path": "/api/v2/cash/transferHistories",
+  "title": "Xem lịch sử chuyển tiền nội bộ và nộp, rút ký quỹ",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "fromDate",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "toDate",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.cash.cashInAdvanceHistories.v2",
+  "method": "GET",
+  "path": "/api/v2/cash/cashInAdvanceHistories",
+  "title": "Xem lịch sử ứng trước tiền bán",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "fromDate",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "toDate",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.cash.estCashInAdvanceFee.v2",
+  "method": "GET",
+  "path": "/api/v2/cash/estCashInAdvanceFee",
+  "title": "Ước tính phí ứng trước",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "ciaAmount",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "receiveAmount",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.cash.vsdCashDW.v2",
+  "method": "POST",
+  "path": "/api/v2/cash/vsdCashDW",
+  "title": "Nộp hoặc rút ký quỹ phái sinh",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "amount",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "type",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "remark",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "code",
+    "type": "string",
+    "required": false,
+    "origin": "auth"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.cash.transferInternal.v2",
+  "method": "POST",
+  "path": "/api/v2/cash/transferInternal",
+  "title": "Chuyển tiền nội bộ giữa các tài khoản",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "beneficiaryAccount",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "amount",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "remark",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "code",
+    "type": "string",
+    "required": false,
+    "origin": "auth"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.cash.createCashInAdvance.v2",
+  "method": "POST",
+  "path": "/api/v2/cash/createCashInAdvance",
+  "title": "Yêu cầu ứng trước tiền bán",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "ciaAmount",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "receiveAmount",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "origin": "auth"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.stock.transferable.v2",
+  "method": "GET",
+  "path": "/api/v2/stock/transferable",
+  "title": "Xem lượng chứng khoán có thể chuyển",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.stock.transferHistories.v2",
+  "method": "GET",
+  "path": "/api/v2/stock/transferHistories",
+  "title": "Xem lịch sử chuyển chứng khoán",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "startDate",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "endDate",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.stock.transfer.v2",
+  "method": "POST",
+  "path": "/api/v2/stock/transfer",
+  "title": "Chuyển chứng khoán giữa các tài khoản",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "beneficiaryAccount",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "exchangeID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "instrumentID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "quantity",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "code",
+    "type": "string",
+    "required": false,
+    "origin": "auth"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.ors.dividend.v2",
+  "method": "GET",
+  "path": "/api/v2/ors/dividend",
+  "title": "Tra cứu thông tin cổ tức",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.ors.exercisableQuantity.v2",
+  "method": "GET",
+  "path": "/api/v2/ors/exercisableQuantity",
+  "title": "Tra cứu quyền mua và khối lượng có thể đăng ký",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.ors.histories.v2",
+  "method": "GET",
+  "path": "/api/v2/ors/histories",
+  "title": "Xem lịch sử đăng ký quyền mua",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "startDate",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "endDate",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.ors.create.v2",
+  "method": "POST",
+  "path": "/api/v2/ors/create",
+  "title": "Đăng ký thực hiện quyền mua",
+  "parameters": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "instrumentID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "entitlementID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "quantity",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "amount",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "code",
+    "type": "string",
+    "required": false,
+    "origin": "auth"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.fco.neworder.v2",
+  "method": "POST",
+  "path": "/api/v2/fco/neworder",
+  "title": "Tạo và kích hoạt lệnh điều kiện",
+  "parameters": [
+   {
+    "name": "instrumentID",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "quantity",
+    "type": "number",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "price",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "priceSlip",
+    "type": "number",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "fromDate",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "toDate",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "code",
+    "type": "string",
+    "required": false,
+    "origin": "auth"
+   },
+   {
+    "name": "userAgent",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "deviceId",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "type",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "stopPrice",
+    "type": "number",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "side",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "activePrice",
+    "type": "number",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "trailingAmount",
+    "type": "number",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "tpActivePrice",
+    "type": "number",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "slActivePrice",
+    "type": "number",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "tpPrice",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "slPrice",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "tpSlip",
+    "type": "number",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "slSlip",
+    "type": "number",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "operator",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.fco.cancelorder.v2",
+  "method": "POST",
+  "path": "/api/v2/fco/cancelorder",
+  "title": "Hủy kích hoạt lệnh điều kiện",
+  "parameters": [
+   {
+    "name": "fcoid",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "origin": "auth"
+   },
+   {
+    "name": "userAgent",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   },
+   {
+    "name": "deviceId",
+    "type": "string",
+    "required": true,
+    "origin": "system"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.fco.orderbook.v2",
+  "method": "GET",
+  "path": "/api/v2/fco/orderbook",
+  "title": "Xem các lệnh phát sinh từ một lệnh điều kiện",
+  "parameters": [
+   {
+    "name": "fcoid",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "pageIndex",
+    "type": "number",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "pageSize",
+    "type": "number",
+    "required": false,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.fco.statusHistory.v2",
+  "method": "GET",
+  "path": "/api/v2/fco/statusHistory",
+  "title": "Xem diễn biến trạng thái của một lệnh điều kiện",
+  "parameters": [
+   {
+    "name": "fcoid",
+    "type": "string",
+    "required": true,
+    "origin": "conversation"
+   },
+   {
+    "name": "pageIndex",
+    "type": "number",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "pageSize",
+    "type": "number",
+    "required": false,
+    "origin": "conversation"
+   }
+  ]
+ },
+ {
+  "operation_key": "ssi.fco.list.v2",
+  "method": "GET",
+  "path": "/api/v2/fco/list",
+  "title": "Liệt kê và lọc lệnh điều kiện đã tạo",
+  "parameters": [
+   {
+    "name": "fcoid",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "account",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "type",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "processStatus",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "instrumentID",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "side",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "fromDate",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "toDate",
+    "type": "string",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "pageIndex",
+    "type": "number",
+    "required": false,
+    "origin": "conversation"
+   },
+   {
+    "name": "pageSize",
+    "type": "number",
+    "required": false,
+    "origin": "conversation"
+   }
+  ]
+ }
+]
