@@ -1,0 +1,73 @@
+{
+  "split": "golden",
+  "samples": 120,
+  "repeat": 3,
+  "summaries": [
+    {
+      "model": "google/gemma-4-31b-it",
+      "n": 360,
+      "errors": 0,
+      "invalidJson": 0,
+      "exact": 0.8,
+      "status": 0.8611111111111112,
+      "api": 0.9652777777777778,
+      "noWrongApi": 0.75,
+      "params": 0.925,
+      "paramsLoose": 0.925,
+      "paramF1": 0.9601542416452442,
+      "missing": 0.8722222222222222,
+      "p50ms": 2370,
+      "p95ms": 6878,
+      "inputTokens": 2735688,
+      "outputTokens": 23354,
+      "costUsd": 0.5286763800000004,
+      "usdPer1k": 1.4685455000000012
+    }
+  ],
+  "details": {
+    "google/gemma-4-31b-it": {
+      "language": {
+        "vi": {
+          "n": 180,
+          "exact": 0.7833333333333333
+        },
+        "en": {
+          "n": 180,
+          "exact": 0.8166666666666667
+        }
+      },
+      "difficulty": {
+        "hard": {
+          "n": 90,
+          "exact": 0.8111111111111111
+        },
+        "medium": {
+          "n": 162,
+          "exact": 0.7345679012345679
+        },
+        "easy": {
+          "n": 108,
+          "exact": 0.8888888888888888
+        }
+      },
+      "status": {
+        "ready": {
+          "n": 180,
+          "exact": 0.8944444444444445
+        },
+        "ambiguous": {
+          "n": 36,
+          "exact": 0.5
+        },
+        "no_match": {
+          "n": 36,
+          "exact": 1
+        },
+        "needs_input": {
+          "n": 108,
+          "exact": 0.6759259259259259
+        }
+      }
+    }
+  }
+}

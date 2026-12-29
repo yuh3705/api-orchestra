@@ -1,0 +1,73 @@
+{
+  "split": "pilot",
+  "samples": 24,
+  "repeat": 1,
+  "summaries": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "n": 24,
+      "errors": 0,
+      "invalidJson": 0,
+      "exact": 0.8333333333333334,
+      "status": 0.875,
+      "api": 1,
+      "noWrongApi": 0.625,
+      "params": 0.9583333333333334,
+      "paramsLoose": 0.9583333333333334,
+      "paramF1": 0.972972972972973,
+      "missing": 0.875,
+      "p50ms": 2748,
+      "p95ms": 6807,
+      "inputTokens": 182715,
+      "outputTokens": 11164,
+      "costUsd": 0.00466409,
+      "usdPer1k": 0.19433708333333333
+    }
+  ],
+  "details": {
+    "openai/gpt-oss-20b": {
+      "language": {
+        "vi": {
+          "n": 12,
+          "exact": 0.9166666666666666
+        },
+        "en": {
+          "n": 12,
+          "exact": 0.75
+        }
+      },
+      "difficulty": {
+        "easy": {
+          "n": 7,
+          "exact": 1
+        },
+        "medium": {
+          "n": 11,
+          "exact": 0.9090909090909091
+        },
+        "hard": {
+          "n": 6,
+          "exact": 0.5
+        }
+      },
+      "status": {
+        "ready": {
+          "n": 10,
+          "exact": 1
+        },
+        "needs_input": {
+          "n": 6,
+          "exact": 0.8333333333333334
+        },
+        "ambiguous": {
+          "n": 4,
+          "exact": 0.25
+        },
+        "no_match": {
+          "n": 4,
+          "exact": 1
+        }
+      }
+    }
+  }
+}

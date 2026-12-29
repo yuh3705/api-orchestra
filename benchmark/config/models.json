@@ -1,0 +1,29 @@
+{
+  "_note": "Giá USD / 1 triệu token, xem ngày 2026-12-25. Kiểm tra lại trước khi báo cáo. gemini-3.8-flash tăng lên 1.5 / 7.5 từ 2027-01-01. cacheRead thiếu thì tính bằng giá input. Các model dạng \"hãng/tên\" đi qua OpenRouter, giá theo đúng nhà cung cấp đã ghim, lấy từ openrouter.ai/api/v1/models/<model>/endpoints ngày 2026-12-28.",
+  "default": ["anthropic/claude-haiku-5.5","anthropic/claude-sonnet-5.6","openai/gpt-6-luna","openai/gpt-6.2-sol","google/gemini-3.5-flash-lite","google/gemini-3.8-flash","qwen/qwen3.8-flash","qwen/qwen3.7-plus","qwen/qwen3.5-9b","qwen/qwen4-35b-a3b","google/gemma-4-31b-it","openai/gpt-oss-20b"],
+  "models": {
+    "anthropic/claude-haiku-5.5": {"provider":"openrouter","input":0.1,"output":0.5,"params":{"provider":{"order":["anthropic"],"allow_fallbacks":false},"reasoning":{"effort":"low"}}},
+    "anthropic/claude-sonnet-5.6": {"provider":"openrouter","input":2,"output":10,"params":{"provider":{"order":["anthropic"],"allow_fallbacks":false},"reasoning":{"effort":"low"}}},
+    "openai/gpt-6-luna": {"provider":"openrouter","input":0.1,"output":0.5,"params":{"provider":{"order":["openai"],"allow_fallbacks":false}}},
+    "openai/gpt-6.2-sol": {"provider":"openrouter","input":2,"output":10,"params":{"provider":{"order":["openai"],"allow_fallbacks":false}}},
+    "google/gemini-3.5-flash-lite": {"provider":"openrouter","input":0.3,"output":2.5,"params":{"provider":{"order":["google-ai-studio"],"allow_fallbacks":false}}},
+    "google/gemini-3.8-flash": {"provider":"openrouter","input":0.75,"output":3.75,"params":{"provider":{"order":["google-ai-studio"],"allow_fallbacks":false}}},
+    "qwen/qwen3.8-flash": {"provider":"openrouter","input":0.15,"output":0.47,"params":{"provider":{"order":["alibaba"],"allow_fallbacks":false},"reasoning":{"enabled":false}}},
+    "qwen/qwen3.7-plus": {"provider":"openrouter","input":0.4,"output":1.6,"params":{"provider":{"order":["alibaba"],"allow_fallbacks":false},"reasoning":{"enabled":false}}},
+    "qwen/qwen3.5-9b": {"provider":"openrouter","input":0.1,"output":0.15,"params":{"provider":{"order":["deepinfra/bf16"],"allow_fallbacks":false},"reasoning":{"enabled":false}}},
+    "qwen/qwen4-35b-a3b": {"provider":"openrouter","input":0.06,"output":0.36,"params":{"provider":{"order":["alibaba"],"allow_fallbacks":false},"reasoning":{"enabled":false}}},
+    "google/gemma-4-31b-it": {"provider":"openrouter","input":0.2,"output":0.4,"params":{"provider":{"order":["deepinfra/fp8"],"allow_fallbacks":false}}},
+    "openai/gpt-oss-20b": {"provider":"openrouter","input":0.03,"output":0.14,"params":{"provider":{"order":["deepinfra/bf16"],"allow_fallbacks":false}}},
+    "claude-haiku-5-5": {"provider":"anthropic","input":0.1,"output":0.5,"params":{"output_config":{"effort":"low"}}},
+    "claude-sonnet-5-6": {"provider":"anthropic","input":2,"output":10,"cacheRead":0.1,"fallbacks":true,"params":{"output_config":{"effort":"low"}}},
+    "claude-opus-5-6": {"provider":"anthropic","input":4,"output":20,"cacheRead":0.2,"fallbacks":true,"params":{"output_config":{"effort":"low"}}},
+    "gpt-6-luna": {"provider":"openai","input":0.1,"output":0.5,"cacheRead":0.01},
+    "gpt-6.2-sol": {"provider":"openai","input":2,"output":10,"cacheRead":0.1},
+    "gemini-3.5-flash-lite": {"provider":"google","input":0.3,"output":2.5},
+    "gemini-3.8-flash": {"provider":"google","input":0.75,"output":3.75},
+    "qwen3.8-flash": {"provider":"qwen","input":0.15,"output":0.47,"params":{"enable_thinking":false}},
+    "qwen3.7-plus": {"provider":"qwen","input":0.4,"output":1.6,"params":{"enable_thinking":false}},
+    "qwen3.5:9b": {"provider":"local","input":0,"output":0},
+    "anthropic/claude-opus-5.6": {"provider":"openrouter","input":4,"output":20,"params":{"provider":{"order":["anthropic"],"allow_fallbacks":false},"reasoning":{"effort":"low"}}}
+  }
+}

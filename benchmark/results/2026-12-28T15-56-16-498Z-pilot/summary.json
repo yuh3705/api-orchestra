@@ -1,0 +1,73 @@
+{
+  "split": "pilot",
+  "samples": 24,
+  "repeat": 1,
+  "summaries": [
+    {
+      "model": "openai/gpt-6-luna",
+      "n": 24,
+      "errors": 0,
+      "invalidJson": 0,
+      "exact": 0.9583333333333334,
+      "status": 0.9583333333333334,
+      "api": 1,
+      "noWrongApi": 0.875,
+      "params": 1,
+      "paramsLoose": 1,
+      "paramF1": 1,
+      "missing": 0.9583333333333334,
+      "p50ms": 2488,
+      "p95ms": 2892,
+      "inputTokens": 181491,
+      "outputTokens": 2561,
+      "costUsd": 0.00411964,
+      "usdPer1k": 0.17165166666666665
+    }
+  ],
+  "details": {
+    "openai/gpt-6-luna": {
+      "language": {
+        "vi": {
+          "n": 12,
+          "exact": 0.9166666666666666
+        },
+        "en": {
+          "n": 12,
+          "exact": 1
+        }
+      },
+      "difficulty": {
+        "easy": {
+          "n": 7,
+          "exact": 1
+        },
+        "medium": {
+          "n": 11,
+          "exact": 1
+        },
+        "hard": {
+          "n": 6,
+          "exact": 0.8333333333333334
+        }
+      },
+      "status": {
+        "ready": {
+          "n": 10,
+          "exact": 1
+        },
+        "needs_input": {
+          "n": 6,
+          "exact": 1
+        },
+        "ambiguous": {
+          "n": 4,
+          "exact": 0.75
+        },
+        "no_match": {
+          "n": 4,
+          "exact": 1
+        }
+      }
+    }
+  }
+}

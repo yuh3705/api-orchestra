@@ -1,0 +1,73 @@
+{
+  "split": "pilot",
+  "samples": 24,
+  "repeat": 1,
+  "summaries": [
+    {
+      "model": "anthropic/claude-sonnet-5.6",
+      "n": 24,
+      "errors": 0,
+      "invalidJson": 0,
+      "exact": 1,
+      "status": 1,
+      "api": 1,
+      "noWrongApi": 1,
+      "params": 1,
+      "paramsLoose": 1,
+      "paramF1": 1,
+      "missing": 1,
+      "p50ms": 2043,
+      "p95ms": 2918,
+      "inputTokens": 296331,
+      "outputTokens": 2516,
+      "costUsd": 0.08844919999999999,
+      "usdPer1k": 3.6853833333333332
+    }
+  ],
+  "details": {
+    "anthropic/claude-sonnet-5.6": {
+      "language": {
+        "vi": {
+          "n": 12,
+          "exact": 1
+        },
+        "en": {
+          "n": 12,
+          "exact": 1
+        }
+      },
+      "difficulty": {
+        "easy": {
+          "n": 7,
+          "exact": 1
+        },
+        "medium": {
+          "n": 11,
+          "exact": 1
+        },
+        "hard": {
+          "n": 6,
+          "exact": 1
+        }
+      },
+      "status": {
+        "ready": {
+          "n": 10,
+          "exact": 1
+        },
+        "needs_input": {
+          "n": 6,
+          "exact": 1
+        },
+        "ambiguous": {
+          "n": 4,
+          "exact": 1
+        },
+        "no_match": {
+          "n": 4,
+          "exact": 1
+        }
+      }
+    }
+  }
+}

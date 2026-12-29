@@ -1,0 +1,73 @@
+{
+  "split": "pilot",
+  "samples": 24,
+  "repeat": 1,
+  "summaries": [
+    {
+      "model": "qwen/qwen3.8-flash",
+      "n": 24,
+      "errors": 0,
+      "invalidJson": 0,
+      "exact": 0.875,
+      "status": 0.875,
+      "api": 1,
+      "noWrongApi": 0.875,
+      "params": 0.9583333333333334,
+      "paramsLoose": 0.9583333333333334,
+      "paramF1": 0.9866666666666666,
+      "missing": 0.875,
+      "p50ms": 1378,
+      "p95ms": 2256,
+      "inputTokens": 179920,
+      "outputTokens": 1328,
+      "costUsd": 0.006549503999999999,
+      "usdPer1k": 0.27289599999999997
+    }
+  ],
+  "details": {
+    "qwen/qwen3.8-flash": {
+      "language": {
+        "vi": {
+          "n": 12,
+          "exact": 0.8333333333333334
+        },
+        "en": {
+          "n": 12,
+          "exact": 0.9166666666666666
+        }
+      },
+      "difficulty": {
+        "easy": {
+          "n": 7,
+          "exact": 1
+        },
+        "medium": {
+          "n": 11,
+          "exact": 0.8181818181818182
+        },
+        "hard": {
+          "n": 6,
+          "exact": 0.8333333333333334
+        }
+      },
+      "status": {
+        "ready": {
+          "n": 10,
+          "exact": 1
+        },
+        "needs_input": {
+          "n": 6,
+          "exact": 0.6666666666666666
+        },
+        "ambiguous": {
+          "n": 4,
+          "exact": 0.75
+        },
+        "no_match": {
+          "n": 4,
+          "exact": 1
+        }
+      }
+    }
+  }
+}

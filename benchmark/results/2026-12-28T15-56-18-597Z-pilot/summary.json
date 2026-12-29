@@ -1,0 +1,73 @@
+{
+  "split": "pilot",
+  "samples": 24,
+  "repeat": 1,
+  "summaries": [
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "n": 24,
+      "errors": 0,
+      "invalidJson": 0,
+      "exact": 0.875,
+      "status": 0.875,
+      "api": 1,
+      "noWrongApi": 0.875,
+      "params": 0.9583333333333334,
+      "paramsLoose": 0.9583333333333334,
+      "paramF1": 0.9866666666666666,
+      "missing": 0.875,
+      "p50ms": 706,
+      "p95ms": 933,
+      "inputTokens": 181911,
+      "outputTokens": 1782,
+      "costUsd": 0.059028300000000006,
+      "usdPer1k": 2.4595125
+    }
+  ],
+  "details": {
+    "google/gemini-3.5-flash-lite": {
+      "language": {
+        "vi": {
+          "n": 12,
+          "exact": 0.75
+        },
+        "en": {
+          "n": 12,
+          "exact": 1
+        }
+      },
+      "difficulty": {
+        "easy": {
+          "n": 7,
+          "exact": 1
+        },
+        "medium": {
+          "n": 11,
+          "exact": 0.9090909090909091
+        },
+        "hard": {
+          "n": 6,
+          "exact": 0.6666666666666666
+        }
+      },
+      "status": {
+        "ready": {
+          "n": 10,
+          "exact": 1
+        },
+        "needs_input": {
+          "n": 6,
+          "exact": 0.8333333333333334
+        },
+        "ambiguous": {
+          "n": 4,
+          "exact": 0.5
+        },
+        "no_match": {
+          "n": 4,
+          "exact": 1
+        }
+      }
+    }
+  }
+}

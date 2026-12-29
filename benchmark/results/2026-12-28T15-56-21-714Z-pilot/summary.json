@@ -1,0 +1,73 @@
+{
+  "split": "pilot",
+  "samples": 24,
+  "repeat": 1,
+  "summaries": [
+    {
+      "model": "qwen/qwen3.7-plus",
+      "n": 24,
+      "errors": 0,
+      "invalidJson": 0,
+      "exact": 0.75,
+      "status": 0.75,
+      "api": 1,
+      "noWrongApi": 0.75,
+      "params": 0.9166666666666666,
+      "paramsLoose": 0.9166666666666666,
+      "paramF1": 0.9249999999999999,
+      "missing": 0.7916666666666666,
+      "p50ms": 2380,
+      "p95ms": 3198,
+      "inputTokens": 179936,
+      "outputTokens": 1844,
+      "costUsd": 0.027983280000000003,
+      "usdPer1k": 1.1659700000000002
+    }
+  ],
+  "details": {
+    "qwen/qwen3.7-plus": {
+      "language": {
+        "vi": {
+          "n": 12,
+          "exact": 0.75
+        },
+        "en": {
+          "n": 12,
+          "exact": 0.75
+        }
+      },
+      "difficulty": {
+        "easy": {
+          "n": 7,
+          "exact": 1
+        },
+        "medium": {
+          "n": 11,
+          "exact": 0.7272727272727273
+        },
+        "hard": {
+          "n": 6,
+          "exact": 0.5
+        }
+      },
+      "status": {
+        "ready": {
+          "n": 10,
+          "exact": 0.8
+        },
+        "needs_input": {
+          "n": 6,
+          "exact": 0.8333333333333334
+        },
+        "ambiguous": {
+          "n": 4,
+          "exact": 0.5
+        },
+        "no_match": {
+          "n": 4,
+          "exact": 0.75
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "split": "pilot",
+  "samples": 24,
+  "repeat": 1,
+  "summaries": [
+    {
+      "model": "openai/gpt-6.2-sol",
+      "n": 24,
+      "errors": 0,
+      "invalidJson": 0,
+      "exact": 1,
+      "status": 1,
+      "api": 1,
+      "noWrongApi": 1,
+      "params": 1,
+      "paramsLoose": 1,
+      "paramF1": 1,
+      "missing": 1,
+      "p50ms": 1940,
+      "p95ms": 2407,
+      "inputTokens": 181491,
+      "outputTokens": 1284,
+      "costUsd": 0.0523659,
+      "usdPer1k": 2.1819125
+    }
+  ],
+  "details": {
+    "openai/gpt-6.2-sol": {
+      "language": {
+        "vi": {
+          "n": 12,
+          "exact": 1
+        },
+        "en": {
+          "n": 12,
+          "exact": 1
+        }
+      },
+      "difficulty": {
+        "easy": {
+          "n": 7,
+          "exact": 1
+        },
+        "medium": {
+          "n": 11,
+          "exact": 1
+        },
+        "hard": {
+          "n": 6,
+          "exact": 1
+        }
+      },
+      "status": {
+        "ready": {
+          "n": 10,
+          "exact": 1
+        },
+        "needs_input": {
+          "n": 6,
+          "exact": 1
+        },
+        "ambiguous": {
+          "n": 4,
+          "exact": 1
+        },
+        "no_match": {
+          "n": 4,
+          "exact": 1
+        }
+      }
+    }
+  }
+}

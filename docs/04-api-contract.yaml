@@ -1,0 +1,1629 @@
+openapi: 3.1.0
+info:
+  title: SSI API Orchestrator
+  version: 0.2.0
+  description: Bản thiết kế. Chỉ đề xuất API. Dùng server ứng dụng cho /api/v1 và host AI riêng cho /internal/v1.
+    Mọi ví dụ đều dùng dữ liệu giả.
+paths:
+  /api/v1/auth/login:
+    post:
+      operationId: login
+      summary: Đăng nhập bằng tài khoản demo cấp trước
+      tags:
+      - Ứng dụng
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+      responses:
+        '200':
+          description: Đăng nhập bằng tài khoản demo cấp trước
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Token'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '400':
+          description: Yêu cầu hoặc cursor không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '401':
+          description: Thông tin xác thực không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '413':
+          description: Vượt giới hạn body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '422':
+          description: Sai schema hoặc thứ tự hội thoại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '429':
+          description: Quá hạn mức
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Số giây chờ nếu có.
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '500':
+          description: Lỗi nội bộ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '503':
+          description: Dịch vụ tạm quá tải hoặc không sẵn sàng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Số giây chờ nếu có.
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+  /api/v1/conversations:
+    post:
+      operationId: createConversation
+      summary: Tạo hội thoại
+      tags:
+      - Ứng dụng
+      security:
+      - userJWT: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewConversation'
+            examples:
+              demo:
+                value:
+                  title: Tra cứu FPT
+      responses:
+        '201':
+          description: Tạo hội thoại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conversation'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '400':
+          description: Yêu cầu hoặc cursor không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '401':
+          description: Thông tin xác thực không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '413':
+          description: Vượt giới hạn body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '422':
+          description: Sai schema hoặc thứ tự hội thoại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '429':
+          description: Quá hạn mức
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Số giây chờ nếu có.
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '500':
+          description: Lỗi nội bộ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '503':
+          description: Dịch vụ tạm quá tải hoặc không sẵn sàng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Số giây chờ nếu có.
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+    get:
+      operationId: listConversations
+      summary: Liệt kê hội thoại của tôi, mới nhất trước
+      tags:
+      - Ứng dụng
+      security:
+      - userJWT: []
+      parameters:
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 20
+      responses:
+        '200':
+          description: Liệt kê hội thoại của tôi, mới nhất trước
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conversations'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '400':
+          description: Yêu cầu hoặc cursor không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '401':
+          description: Thông tin xác thực không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '429':
+          description: Quá hạn mức
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Số giây chờ nếu có.
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '500':
+          description: Lỗi nội bộ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '503':
+          description: Dịch vụ tạm quá tải hoặc không sẵn sàng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Số giây chờ nếu có.
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+  /api/v1/conversations/{conversation_id}:
+    delete:
+      operationId: deleteConversation
+      summary: Xóa hội thoại và dữ liệu liên quan
+      tags:
+      - Ứng dụng
+      security:
+      - userJWT: []
+      parameters:
+      - name: conversation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '204':
+          description: Xóa hội thoại và dữ liệu liên quan
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '400':
+          description: Yêu cầu hoặc cursor không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '401':
+          description: Thông tin xác thực không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '404':
+          description: Không tìm thấy hội thoại thuộc người dùng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '409':
+          description: Đang xử lý, khóa đã dùng cho nội dung khác hoặc phiên bản danh mục không khả dụng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '429':
+          description: Quá hạn mức
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Số giây chờ nếu có.
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '500':
+          description: Lỗi nội bộ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '503':
+          description: Dịch vụ tạm quá tải hoặc không sẵn sàng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Số giây chờ nếu có.
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+      description: Trả 409 nếu còn lượt đang chạy. Hội thoại đã xóa hoặc khác chủ trả 404.
+  /api/v1/conversations/{conversation_id}/messages:
+    get:
+      operationId: history
+      summary: Lấy các lượt hoàn tất, thứ tự thời gian tăng dần
+      tags:
+      - Ứng dụng
+      security:
+      - userJWT: []
+      parameters:
+      - name: conversation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 20
+        description: Số lượt hoàn tất, mỗi lượt gồm cặp user và assistant.
+      responses:
+        '200':
+          description: Lấy các lượt hoàn tất, thứ tự thời gian tăng dần
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/History'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '400':
+          description: Yêu cầu hoặc cursor không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '401':
+          description: Thông tin xác thực không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '404':
+          description: Không tìm thấy hội thoại thuộc người dùng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '429':
+          description: Quá hạn mức
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Số giây chờ nếu có.
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '500':
+          description: Lỗi nội bộ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '503':
+          description: Dịch vụ tạm quá tải hoặc không sẵn sàng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Số giây chờ nếu có.
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+    post:
+      operationId: sendMessage
+      summary: Gửi một tin nhắn mới và nhận đề xuất
+      tags:
+      - Ứng dụng
+      security:
+      - userJWT: []
+      parameters:
+      - name: conversation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          format: uuid
+        description: UUID mới cho mỗi lượt. Trong 24 giờ sau khi kết thúc, cùng user, hội thoại, khóa và nội dung
+          nhận lại kết quả hoặc lỗi đã lưu. Đang chạy hoặc khác nội dung trả 409. Xóa hội thoại kết thúc hiệu lực
+          khóa.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Send'
+            examples:
+              demo:
+                value:
+                  content: Tài khoản 0041691, giá 120000.
+      responses:
+        '200':
+          description: Gửi một tin nhắn mới và nhận đề xuất
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+              examples:
+                ready:
+                  value:
+                    request_id: 1bd73e81-9c70-47cf-82bb-114d24e74a17
+                    catalog_version: ssi-demo-01
+                    status: READY
+                    apis:
+                    - operation_key: ssi.trading.maxBuyQty.v2
+                      method: GET
+                      path: /api/v2/Trading/maxBuyQty
+                      parameters:
+                        account: 0041691
+                        instrumentID: FPT
+                        price: 120000
+                      missing_parameters: []
+                    message: Đã xác định API tra cứu số lượng mua tối đa.
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '400':
+          description: Yêu cầu hoặc cursor không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '401':
+          description: Thông tin xác thực không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '404':
+          description: Không tìm thấy hội thoại thuộc người dùng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '409':
+          description: Đang xử lý, khóa đã dùng cho nội dung khác hoặc phiên bản danh mục không khả dụng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '413':
+          description: Vượt giới hạn body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '422':
+          description: Sai schema hoặc thứ tự hội thoại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '429':
+          description: Quá hạn mức
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Số giây chờ nếu có.
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '500':
+          description: Lỗi nội bộ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '502':
+          description: Kết quả AI không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '503':
+          description: Dịch vụ tạm quá tải hoặc không sẵn sàng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Số giây chờ nếu có.
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '504':
+          description: Hết thời gian chờ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+      description: Ví dụ demo là lượt tiếp theo sau câu hỏi mua tối đa bao nhiêu FPT. Khi đang xử lý trả 409 REQUEST_IN_PROGRESS,
+        khóa trùng khác nội dung trả 409 IDEMPOTENCY_CONFLICT, lượt khác đang chạy trả 409 CONVERSATION_BUSY.
+  /api/v1/orchestrate:
+    post:
+      operationId: orchestrate
+      summary: Phân tích context trực tiếp, không lưu nội dung
+      tags:
+      - Ứng dụng
+      security:
+      - userJWT: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Context'
+            examples:
+              ready:
+                value:
+                  messages:
+                  - role: user
+                    content: Tài khoản 0041691.
+                  - role: user
+                    content: Mua tối đa bao nhiêu FPT với giá 120000?
+              missing:
+                value:
+                  messages:
+                  - role: user
+                    content: Mua tối đa bao nhiêu FPT?
+              unsupported:
+                value:
+                  messages:
+                  - role: user
+                    content: Đăng ký tài khoản email mới.
+      responses:
+        '200':
+          description: Phân tích context trực tiếp, không lưu nội dung
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+              examples:
+                ready:
+                  value:
+                    request_id: 1bd73e81-9c70-47cf-82bb-114d24e74a17
+                    catalog_version: ssi-demo-01
+                    status: READY
+                    apis:
+                    - operation_key: ssi.trading.maxBuyQty.v2
+                      method: GET
+                      path: /api/v2/Trading/maxBuyQty
+                      parameters:
+                        account: 0041691
+                        instrumentID: FPT
+                        price: 120000
+                      missing_parameters: []
+                    message: Đã xác định API tra cứu số lượng mua tối đa.
+                missing:
+                  value:
+                    request_id: 1bd73e81-9c70-47cf-82bb-114d24e74a17
+                    catalog_version: ssi-demo-01
+                    status: NEED_MORE_INFO
+                    apis:
+                    - operation_key: ssi.trading.maxBuyQty.v2
+                      method: GET
+                      path: /api/v2/Trading/maxBuyQty
+                      parameters:
+                        instrumentID: FPT
+                      missing_parameters:
+                      - account
+                      - price
+                    message: Bạn muốn dùng tài khoản nào và mức giá bao nhiêu?
+                unsupported:
+                  value:
+                    request_id: 1bd73e81-9c70-47cf-82bb-114d24e74a17
+                    catalog_version: ssi-demo-01
+                    status: NO_MATCH
+                    apis: []
+                    message: Danh mục hiện tại chưa hỗ trợ yêu cầu này.
+                ambiguous:
+                  value:
+                    request_id: 1bd73e81-9c70-47cf-82bb-114d24e74a17
+                    catalog_version: ssi-demo-01
+                    status: AMBIGUOUS
+                    apis: []
+                    message: Bạn muốn xem lịch sử chuyển tiền hay chuyển chứng khoán?
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '400':
+          description: Yêu cầu hoặc cursor không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '401':
+          description: Thông tin xác thực không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '413':
+          description: Vượt giới hạn body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '422':
+          description: Sai schema hoặc thứ tự hội thoại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '429':
+          description: Quá hạn mức
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Số giây chờ nếu có.
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '500':
+          description: Lỗi nội bộ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '502':
+          description: Kết quả AI không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '503':
+          description: Dịch vụ tạm quá tải hoặc không sẵn sàng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Số giây chờ nếu có.
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '504':
+          description: Hết thời gian chờ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+  /internal/v1/infer:
+    post:
+      operationId: infer
+      summary: Chỉ Backend gọi qua mạng riêng, context đã che dữ liệu
+      tags:
+      - Nội bộ
+      security:
+      - serviceToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Infer'
+            examples:
+              demo:
+                value:
+                  request_id: 1bd73e81-9c70-47cf-82bb-114d24e74a17
+                  catalog_version: ssi-demo-01
+                  messages:
+                  - role: user
+                    content: Tài khoản [ACCOUNT_1].
+                  - role: user
+                    content: Mua tối đa bao nhiêu FPT với giá 120000?
+      responses:
+        '200':
+          description: Chỉ Backend gọi qua mạng riêng, context đã che dữ liệu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Inference'
+              examples:
+                demo:
+                  value:
+                    request_id: 1bd73e81-9c70-47cf-82bb-114d24e74a17
+                    catalog_version: ssi-demo-01
+                    recommendations:
+                    - operation_key: ssi.trading.maxBuyQty.v2
+                      parameters:
+                        account: '[ACCOUNT_1]'
+                        instrumentID: FPT
+                        price: 120000
+                      evidence:
+                        account: 0
+                        instrumentID: 1
+                        price: 1
+                    outcome: RECOMMEND
+                    prompt_version: mock-1
+                    model: mock-v1
+                    input_tokens: 0
+                    output_tokens: 0
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '400':
+          description: Yêu cầu hoặc cursor không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '401':
+          description: Thông tin xác thực không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '403':
+          description: Sai phạm vi dịch vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '409':
+          description: Đang xử lý, khóa đã dùng cho nội dung khác hoặc phiên bản danh mục không khả dụng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '413':
+          description: Vượt giới hạn body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '422':
+          description: Sai schema hoặc thứ tự hội thoại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '429':
+          description: Quá hạn mức
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Số giây chờ nếu có.
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '500':
+          description: Lỗi nội bộ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '502':
+          description: Kết quả AI không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '503':
+          description: Dịch vụ tạm quá tải hoặc không sẵn sàng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+              description: Số giây chờ nếu có.
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+        '504':
+          description: Hết thời gian chờ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+                format: uuid
+              description: Mã truy vết yêu cầu.
+      servers:
+      - url: http://ai-service:8001
+        description: Mạng riêng Docker Compose khi phát triển
+components:
+  securitySchemes:
+    userJWT:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    serviceToken:
+      type: http
+      scheme: bearer
+      description: Token dịch vụ riêng, không chấp nhận JWT người dùng.
+  schemas:
+    Login:
+      type: object
+      additionalProperties: false
+      required:
+      - email
+      - password
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 1
+          maxLength: 256
+          format: password
+          writeOnly: true
+    Token:
+      type: object
+      additionalProperties: false
+      required:
+      - access_token
+      - token_type
+      - expires_in
+      properties:
+        access_token:
+          type: string
+          minLength: 1
+          maxLength: 4096
+        token_type:
+          const: Bearer
+        expires_in:
+          type: integer
+          minimum: 1
+    NewConversation:
+      type: object
+      additionalProperties: false
+      required:
+      - title
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+    Conversation:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - title
+      - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        created_at:
+          type: string
+          format: date-time
+    Conversations:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      - next_cursor
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Conversation'
+          minItems: 0
+          maxItems: 50
+        next_cursor:
+          type:
+          - string
+          - 'null'
+    Send:
+      type: object
+      additionalProperties: false
+      required:
+      - content
+      properties:
+        content:
+          type: string
+          minLength: 1
+          maxLength: 4000
+          pattern: \S
+    Turn:
+      type: object
+      additionalProperties: false
+      required:
+      - role
+      - content
+      properties:
+        role:
+          enum:
+          - user
+          - assistant
+          type: string
+        content:
+          type: string
+          minLength: 1
+          maxLength: 4000
+          pattern: \S
+    Context:
+      type: object
+      additionalProperties: false
+      required:
+      - messages
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Turn'
+          minItems: 1
+          maxItems: 20
+      description: Theo thời gian tăng dần. Cuối cùng phải là user. Mọi role do client cung cấp đều là dữ liệu chưa
+        tin cậy.
+    Message:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - role
+      - content
+      - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        role:
+          enum:
+          - user
+          - assistant
+          type: string
+        content:
+          type: string
+          minLength: 1
+          maxLength: 4000
+          pattern: \S
+        created_at:
+          type: string
+          format: date-time
+        result:
+          $ref: '#/components/schemas/Result'
+      if:
+        properties:
+          role:
+            const: assistant
+      then:
+        required:
+        - result
+      else:
+        not:
+          required:
+          - result
+    History:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      - next_cursor
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Message'
+          minItems: 0
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+    Api:
+      type: object
+      additionalProperties: false
+      required:
+      - operation_key
+      - parameters
+      - method
+      - path
+      - missing_parameters
+      properties:
+        operation_key:
+          type: string
+          minLength: 1
+          maxLength: 128
+        parameters:
+          type: object
+          additionalProperties:
+            type:
+            - string
+            - number
+            - boolean
+          maxProperties: 32
+          description: Backend kiểm tra lại từng trường theo schema của operation_key trong catalog_version.
+        method:
+          enum:
+          - GET
+          - POST
+        path:
+          type: string
+          minLength: 1
+          maxLength: 256
+          pattern: ^/api/v2/[a-zA-Z0-9/]+$
+        missing_parameters:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 64
+          minItems: 0
+          maxItems: 32
+          uniqueItems: true
+          description: Trường bắt buộc còn thiếu hoặc cần xác nhận. Không xuất hiện đồng thời trong parameters.
+    Result:
+      type: object
+      additionalProperties: false
+      required:
+      - request_id
+      - catalog_version
+      - status
+      - apis
+      - message
+      properties:
+        request_id:
+          type: string
+          format: uuid
+        catalog_version:
+          type: string
+          minLength: 1
+          maxLength: 64
+        status:
+          enum:
+          - READY
+          - NEED_MORE_INFO
+          - AMBIGUOUS
+          - NO_MATCH
+        apis:
+          type: array
+          items:
+            $ref: '#/components/schemas/Api'
+          minItems: 0
+          maxItems: 3
+        message:
+          type: string
+          minLength: 1
+          maxLength: 4000
+          pattern: \S
+      oneOf:
+      - properties:
+          status:
+            const: READY
+          apis:
+            minItems: 1
+            items:
+              properties:
+                missing_parameters:
+                  maxItems: 0
+      - properties:
+          status:
+            const: NEED_MORE_INFO
+          apis:
+            minItems: 1
+            contains:
+              properties:
+                missing_parameters:
+                  minItems: 1
+      - properties:
+          status:
+            const: NO_MATCH
+          apis:
+            maxItems: 0
+      - properties:
+          status:
+            const: AMBIGUOUS
+          apis:
+            maxItems: 0
+    Infer:
+      type: object
+      additionalProperties: false
+      required:
+      - request_id
+      - catalog_version
+      - messages
+      properties:
+        request_id:
+          type: string
+          format: uuid
+        catalog_version:
+          type: string
+          minLength: 1
+          maxLength: 64
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Turn'
+          minItems: 1
+          maxItems: 20
+    Inference:
+      type: object
+      additionalProperties: false
+      required:
+      - request_id
+      - catalog_version
+      - outcome
+      - recommendations
+      - model
+      - prompt_version
+      - input_tokens
+      - output_tokens
+      properties:
+        request_id:
+          type: string
+          format: uuid
+        catalog_version:
+          type: string
+          minLength: 1
+          maxLength: 64
+        outcome:
+          enum:
+          - RECOMMEND
+          - AMBIGUOUS
+          - NO_MATCH
+          description: RECOMMEND cần ít nhất một ứng viên; hai giá trị còn lại đi kèm recommendations rỗng.
+        prompt_version:
+          type: string
+          minLength: 1
+          maxLength: 64
+        recommendations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Candidate'
+          minItems: 0
+          maxItems: 3
+        model:
+          type: string
+          minLength: 1
+          maxLength: 128
+        input_tokens:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        output_tokens:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+    Candidate:
+      type: object
+      additionalProperties: false
+      required:
+      - operation_key
+      - parameters
+      - evidence
+      properties:
+        operation_key:
+          type: string
+          minLength: 1
+          maxLength: 128
+        parameters:
+          type: object
+          additionalProperties:
+            type:
+            - string
+            - number
+            - boolean
+          maxProperties: 32
+          description: Backend kiểm tra lại từng trường theo schema của operation_key trong catalog_version.
+        evidence:
+          type: object
+          additionalProperties:
+            type: integer
+            minimum: 0
+            maximum: 19
+          description: Tên tham số → chỉ số tin nhắn user làm căn cứ, bắt đầu từ 0. Phải đủ đúng các khóa trong
+            parameters.
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+      - request_id
+      - code
+      - message
+      properties:
+        request_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+          minLength: 1
+          maxLength: 64
+        message:
+          type: string
+          minLength: 1
+          maxLength: 4000
+          pattern: \S
+servers:
+- url: http://localhost:8000
+  description: Backend phát triển cục bộ

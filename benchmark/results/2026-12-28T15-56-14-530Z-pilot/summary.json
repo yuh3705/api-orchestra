@@ -1,0 +1,73 @@
+{
+  "split": "pilot",
+  "samples": 24,
+  "repeat": 1,
+  "summaries": [
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "n": 24,
+      "errors": 0,
+      "invalidJson": 0,
+      "exact": 0.9583333333333334,
+      "status": 0.9583333333333334,
+      "api": 1,
+      "noWrongApi": 0.875,
+      "params": 1,
+      "paramsLoose": 1,
+      "paramF1": 1,
+      "missing": 0.9583333333333334,
+      "p50ms": 2568,
+      "p95ms": 4578,
+      "inputTokens": 296331,
+      "outputTokens": 5939,
+      "costUsd": 0.007543170000000002,
+      "usdPer1k": 0.31429875000000007
+    }
+  ],
+  "details": {
+    "anthropic/claude-haiku-5.5": {
+      "language": {
+        "vi": {
+          "n": 12,
+          "exact": 0.9166666666666666
+        },
+        "en": {
+          "n": 12,
+          "exact": 1
+        }
+      },
+      "difficulty": {
+        "easy": {
+          "n": 7,
+          "exact": 1
+        },
+        "medium": {
+          "n": 11,
+          "exact": 1
+        },
+        "hard": {
+          "n": 6,
+          "exact": 0.8333333333333334
+        }
+      },
+      "status": {
+        "ready": {
+          "n": 10,
+          "exact": 1
+        },
+        "needs_input": {
+          "n": 6,
+          "exact": 1
+        },
+        "ambiguous": {
+          "n": 4,
+          "exact": 0.75
+        },
+        "no_match": {
+          "n": 4,
+          "exact": 1
+        }
+      }
+    }
+  }
+}
